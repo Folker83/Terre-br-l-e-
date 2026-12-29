@@ -58,6 +58,7 @@ label{display:block;margin-bottom:12px}input[type=range]{width:100%;accent-color
 .xp u{display:block;height:100%;background:linear-gradient(90deg,#b8862a,#ffd54a);animation:xp 1.4s ease-out}@keyframes xp{from{width:var(--de)}}
 #menu #brep{font-size:14px;min-height:36px;margin-top:-4px;border-color:#ffd54a;color:#ffd56a}#menu #binst{font-size:12px;min-height:32px;white-space:normal;line-height:1.3}
 #homeb{gap:7px!important}#menu #homeb button{min-height:40px}#menu #homeb #brep{min-height:34px}#menu #homeb #binst{min-height:30px}
+#menu #homeb #bpart{font-size:13px;min-height:32px}
 </style></head><body><div id="wrap">
 <div id="top"><span id="gold"></span><span id="mid"></span><span><button id="snd">🔊</button> <button id="vite">×1</button> <button id="pause">⏸</button></span></div>
 <div id="cwrap"><canvas id="c" width="360" height="520"></canvas><div id="vol"><label>Musique<input type="range" id="gm" min="0" max="100"></label><label>Bruitages<input type="range" id="gs" min="0" max="100"></label></div><div id="choix"></div><div id="tuto"><p id="ttxt"></p><button id="tskip">Passer</button><button id="tnext">Suivant</button></div></div>
@@ -80,7 +81,7 @@ label{display:block;margin-bottom:12px}input[type=range]{width:100%;accent-color
 <button id="brep" style="display:none"></button>
 
 <div class="diff"><button id="d0">Recrue</button><button id="d1">Soldat</button><button id="d2">Vétéran</button></div>
-<button id="bshop">Boutique</button><button id="bopts">Options</button><button id="brecs">Records</button><button id="binst">📲 Installer le jeu</button></div>
+<button id="bshop">Boutique</button><button id="bopts">Options</button><button id="brecs">Records</button><button id="bpart">📤 Partager mon score</button><button id="binst">📲 Installer le jeu</button></div>
 <button id="retour">Retour</button>
 </div></div>
 <div id="pmenu" class="screen"><div><h2>Pause</h2>
@@ -931,7 +932,12 @@ const installe=()=>window.navigator?.standalone||window.matchMedia?.('(display-m
 window.addEventListener?.('beforeinstallprompt',e=>{e.preventDefault();pose=e});
 function accueil(){const a=niveau(save.xp);$('rang').innerHTML=barre(a,a.pct);let w=0;try{w=JSON.parse(save.partie).sv.w}catch(e){}
 $('brep').style.display=save.partie?'block':'none';$('brep').textContent='▶ Reprendre ma partie (vague '+(w+1)+')';neuf=false;$('bsurv').textContent='LA DERNIÈRE CARTOUCHE';
-$('binst').style.display=installe()?'none':'block'}
+$('binst').style.display=installe()?'none':'block';$('bpart').textContent='📤 Partager mon score'}
+function monScore(){const a=niveau(save.xp),r=save.surv;
+return 'Terre Brûlée 🎖️\nMon grade : '+a.grade+' '+'★'.repeat(a.rang)+' (niveau '+a.n+')\n'+(r?'La Dernière Cartouche : '+r.v+' vague(s) tenue(s), '+r.k+' ennemis abattus\n':'')+'Campagne : bataille '+((save.camp||0)+1)+' sur 5\nTu fais mieux ?'+(/^https:\/\/[^/]*(netlify\.app|github\.io)/.test(location.href)?'\n'+location.href.split(/[?#]/)[0]:'')}
+async function partager(){const t=monScore(),b=$('bpart'),dit=m=>b.textContent=m;
+try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(t);dit('✅ Score copié : colle-le dans un message')}catch(e){dit('Partage impossible ici : fais une capture d\'écran')}}
 function show(sc,page){screen=sc;aim=0;$('vol').style.display='none';$('menu').style.display=sc==='menu'?'flex':'none';$('pmenu').style.display=sc==='pause'?'flex':'none';
 if(sc!=='menu')return;accueil();if(!S.demo)demo();$('end').style.display='none';page=page||'home';
 for(const id of['home','opts','recs','camp','shop'])$(id).style.display=id===page?'block':'none';
@@ -945,6 +951,7 @@ const finTuto=()=>{save.tuto=1;keep();if(S.then)lance(S.then[0],S.then[1]);else 
 $('tskip').onclick=()=>S.sv?finTutoS():finTuto();
 $('play').onclick=()=>{tirerCarte();lance(0,false)};$('restart').onclick=()=>{reset();show('play')};
 $('bcamp').onclick=()=>show('menu','camp');
+$('bpart').onclick=partager;
 $('brep').onclick=reprendre;
 $('binst').onclick=()=>{if(pose){pose.prompt();pose=null;return}$('binst').textContent='iPhone : Safari → Partager → Sur l\'écran d\'accueil. Android : Chrome → ⋮ → Ajouter à l\'écran d\'accueil.'};
 $('bsurv').onclick=()=>{if(save.partie&&!neuf){neuf=true;$('bsurv').textContent='NOUVELLE PARTIE ? TOUCHE ENCORE';return}LV={map:0,camp:false,surv:true};reset();show('play')};
