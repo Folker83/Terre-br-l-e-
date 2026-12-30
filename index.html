@@ -87,7 +87,7 @@ label{display:block;margin-bottom:12px}input[type=range]{width:100%;accent-color
 <div id="end"><div id="noms"></div><div id="msg"></div><div id="bilan" class="card"></div><button id="next">Bataille suivante</button><button id="again">Rejouer</button><button id="quit">Menu</button></div>
 <div id="menu" class="screen"><canvas id="demo" width="360" height="520"></canvas><div id="shade"></div><div>
 <div id="compte" class="page"><h1>TERRE<br>BRÛLÉE</h1><div class="sub">Connecte-toi pour garder ta progression</div><input id="cnom" maxlength="14" autocomplete="username" autocapitalize="off" placeholder="Pseudo (pas ton vrai nom)"><input id="cmdp" type="password" maxlength="40" autocomplete="current-password" placeholder="Mot de passe (6 caractères ou plus)"><button id="centrer" class="main">Se connecter</button><button id="ccreer">Créer mon compte</button><div class="sub" id="cmsg"></div><div class="sub">Note ton mot de passe : il ne peut pas être récupéré. N'en prends pas un que tu utilises ailleurs.</div></div>
-<div id="home" class="page"><h1>TERRE<br>BRÛLÉE</h1><div class="sub">1914 – 1918</div><div id="rang"></div></div>
+<div id="home" class="page"><h1>TERRE<br>BRÛLÉE</h1><div class="sub">1914 – 1918</div><div id="rang"></div><div class="sub" id="enligne"></div></div>
 <div id="camp" class="page"><h2>Campagne</h2><div class="sub">Gagne pour débloquer la suite</div><div id="clist"></div></div>
 <div id="opts" class="page"><h2>Options</h2><div class="card">
 <label>Musique<input type="range" id="vm" min="0" max="100"></label>
@@ -1022,7 +1022,7 @@ async function partager(){const t=monScore(),b=$('bpart'),dit=m=>b.textContent=m
 try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
 try{await navigator.clipboard.writeText(t);dit('✅ Score copié : colle-le dans un message')}catch(e){dit('Partage impossible ici : fais une capture d\'écran')}}
 function show(sc,page){if(sc==='menu'){duelStop();if(page!=='duel')annuleAttente();$('again').style.display=''}$('restart').style.display=$('tomenu').style.display=S.duel?'none':'';screen=sc;if(amb)amb.gain.value=sc==='menu'?0:1;sur=false;$('bab').textContent='🏳️ Abandonner';aim=0;$('vol').style.display='none';$('menu').style.display=sc==='menu'?'flex':'none';$('pmenu').style.display=sc==='pause'?'flex':'none';
-if(sc!=='menu')return;accueil();if(!S.demo)demo();$('end').style.display='none';page=page||'home';if(COMPTE&&(!save.compte||attend))page='compte';
+if(sc!=='menu')return;accueil();setTimeout(presence,0);if(!S.demo)demo();$('end').style.display='none';page=page||'home';if(COMPTE&&(!save.compte||attend))page='compte';
 for(const id of['compte','home','opts','recs','camp','shop','tutos','niveau','duel','class'])$(id).style.display=id===page?'block':'none';
 $('homeb').style.display=page==='home'?'grid':'none';$('retour').style.display=page==='home'||page==='compte'?'none':'block';$('bsortir').style.display=save.compte?'block':'none';
 [0,1,2].forEach(i=>$('d'+i).className=i===save.d?'on':'');
@@ -1191,11 +1191,19 @@ msg(m==='pris'||m.includes('EMAIL_EXISTS')?'Ce pseudo est déjà pris.':/INVALID
 occupe=false}
 async function deconnexion(){const b=$('bsortir');b.textContent='Enregistrement…';
 try{await file;if(!synchronise)await synchro();if(save.sale)await envoieSauve()}catch(e){b.textContent='Pas de connexion : réessaie plus tard';return}
+try{await base('DELETE','presence/'+uid)}catch(e){}
 clearTimeout(minuteur);apresKeep=null;delete save.compte;localStorage.removeItem('terre');location.reload()}
 $('centrer').onclick=()=>connexion(false);$('ccreer').onclick=()=>connexion(true);
 $('bsortir').onclick=()=>{const b=$('bsortir');if(b.textContent==='Touche encore pour confirmer')deconnexion();else b.textContent='Touche encore pour confirmer'};
 function ouvreCompte(){if(!COMPTE||!save.compte)return;attend=true;show('menu');dis('cmsg','Chargement de ta progression…');
 const fin=()=>{if(!attend)return;attend=false;dis('cmsg','');if(screen==='menu')show('menu')};setTimeout(fin,6000);pousse().then(fin)}
+// ---------- joueurs en ligne ----------
+// chaque jeu ouvert signale sa présence chaque minute ; on compte les signaux de moins de 2 min 30
+let vuT=0;
+async function presence(){if(!COMPTE||!save.compte||attend||document.hidden||Date.now()-vuT<20000)return;vuT=Date.now();
+try{await connecte();const moi=await base('PUT','presence/'+uid,{t:{'.sv':'timestamp'}}),tous=(await base('GET','presence'))||{};
+const n=Math.max(1,Object.values(tous).filter(x=>x&&moi.t-x.t<150000).length);dis('enligne','🟢 '+n+(n>1?' joueurs':' joueur')+' en ligne')}catch(e){dis('enligne','')}}
+setInterval(presence,60000);document.addEventListener('visibilitychange',presence);
 // ---------- codes cadeaux (créés à la main dans Firebase) ----------
 // valeur d'un code : un nombre de médailles, ou des noms d'articles de la boutique, séparés par +
 const simple=n=>cle(String(n)).replace(/[^a-z0-9]/g,'');
