@@ -75,7 +75,7 @@ label{display:block;margin-bottom:12px}input[type=range]{width:100%;accent-color
 #menu #niveau .diff{grid-template-columns:1fr;gap:10px}#menu #niveau .diff button{width:100%;margin:0;min-height:52px;font-size:18px}
 @media (max-height:700px){#menu #homeb{gap:6px!important}#menu #homeb button{min-height:44px}#menu #homeb #play{min-height:56px}#menu #homeb #bshop{min-height:48px}#menu #homeb #btuto,#menu #homeb #bpart,#menu #homeb #binst,#menu #homeb #brep{min-height:36px}}
 #menu #duel input{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;font-size:20px;text-align:center;background:#14100de6;color:#f2e6c6;border:1px solid #c79a5c;border-radius:10px;font-family:inherit}
-#menu #duel button,#menu #class .diff button{width:100%;margin:5px 0}#menu #class #bpart{width:100%}#menu #class .diff{grid-template-columns:1fr 2fr}
+#menu #duel button,#menu #class .diff button{width:100%;margin:5px 0}#menu #class #bpart{width:100%}#cadeau{display:flex;gap:6px}#menu #cadeau input{flex:1;min-width:0;padding:6px;font:16px serif;text-align:center;border-radius:10px;border:1px solid #c79a5c;background:#14100dee;color:#f2e6c6}#menu #cadeau button{width:auto;margin:0;min-height:34px;padding:4px 12px}#cdmsg:empty{display:none}#menu #compte input{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:11px;font:16px serif;text-align:center;border-radius:10px;border:1px solid #c79a5c;background:#14100dee;color:#f2e6c6}#menu #compte button{width:100%;margin:5px 0}#menu #compte h1{font-size:34px}#menu #class .diff{grid-template-columns:1fr 2fr}
 #menu .gros{font-size:30px;letter-spacing:5px;text-align:center;color:#ffd56a;font-weight:700;user-select:text;-webkit-user-select:text}#dattente:not(:empty)::after{content:'En attente de ton adversaire…';display:block;font-size:14px;letter-spacing:0;color:#b7ab93;font-weight:400}
 #clas{max-height:52vh;overflow:auto;text-align:left}#clas p{display:flex;justify-content:space-between;margin:5px 0}#clas p.moi{color:#ffd56a}
 </style></head><body><div id="wrap">
@@ -86,21 +86,22 @@ label{display:block;margin-bottom:12px}input[type=range]{width:100%;accent-color
 </div>
 <div id="end"><div id="noms"></div><div id="msg"></div><div id="bilan" class="card"></div><button id="next">Bataille suivante</button><button id="again">Rejouer</button><button id="quit">Menu</button></div>
 <div id="menu" class="screen"><canvas id="demo" width="360" height="520"></canvas><div id="shade"></div><div>
+<div id="compte" class="page"><h1>TERRE<br>BRÛLÉE</h1><div class="sub">Connecte-toi pour garder ta progression</div><input id="cnom" maxlength="14" autocomplete="username" autocapitalize="off" placeholder="Pseudo (pas ton vrai nom)"><input id="cmdp" type="password" maxlength="40" autocomplete="current-password" placeholder="Mot de passe (6 caractères ou plus)"><button id="centrer" class="main">Se connecter</button><button id="ccreer">Créer mon compte</button><div class="sub" id="cmsg"></div><div class="sub">Note ton mot de passe : il ne peut pas être récupéré. N'en prends pas un que tu utilises ailleurs.</div></div>
 <div id="home" class="page"><h1>TERRE<br>BRÛLÉE</h1><div class="sub">1914 – 1918</div><div id="rang"></div></div>
 <div id="camp" class="page"><h2>Campagne</h2><div class="sub">Gagne pour débloquer la suite</div><div id="clist"></div></div>
 <div id="opts" class="page"><h2>Options</h2><div class="card">
 <label>Musique<input type="range" id="vm" min="0" max="100"></label>
-<label>Bruitages<input type="range" id="vs" min="0" max="100"></label></div></div>
-<div id="shop" class="page"><h2>Boutique</h2><div class="sub" id="med"></div><div id="tabs"><button id="tab-skin">Uniformes</button><button id="tab-tank">Chars</button><button id="tab-avion">Avions</button><button id="tab-carte">Cartes</button></div><div id="slist"></div></div>
+<label>Bruitages<input type="range" id="vs" min="0" max="100"></label></div><button id="bsortir">Se déconnecter</button></div>
+<div id="shop" class="page"><h2>Boutique</h2><div class="sub" id="med"></div><div id="cadeau"><input id="ccode" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="Code cadeau"><button id="cok">Valider</button></div><div class="sub" id="cdmsg"></div><div id="tabs"><button id="tab-skin">Uniformes</button><button id="tab-tank">Chars</button><button id="tab-avion">Avions</button><button id="tab-carte">Cartes</button></div><div id="slist"></div></div>
 <div id="duel" class="page"><h2>Duel en ligne</h2>
 <div id="dpseudo"><div class="sub">Choisis ton pseudo (sans ton vrai nom)</div><input id="pnom" maxlength="14" autocomplete="off" autocapitalize="off" placeholder="Pseudo"><button id="pok" class="main">Valider</button><button id="deja">J'ai déjà un pseudo</button></div>
 <div id="drecup"><div class="sub">Retrouver mon pseudo</div><input id="rnom" maxlength="14" autocomplete="off" autocapitalize="off" placeholder="Pseudo"><input id="rcode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Code de récupération"><button id="rok" class="main">Retrouver</button></div>
 <div id="dcode"><div class="sub">Note ce code (ou fais une capture). Il sert à retrouver ton pseudo sur un autre téléphone.</div><div id="lecode" class="gros"></div><button id="note" class="main">C'est noté</button></div>
-<div id="djeu"><div class="sub" id="dmoi"></div><div id="dcree"><button id="dcreer" class="main">Créer une partie</button><div class="sub">ou tape le code de ton adversaire</div><input id="dsaisie" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button id="drejoindre" class="main">Rejoindre</button></div><div id="dattente" class="gros"></div><button id="dmoncode"></button></div>
+<div id="djeu"><div class="sub" id="dmoi"></div><div id="dcree"><button id="dcherche" class="main">Chercher un adversaire</button><div class="sub">ou joue avec un ami</div><button id="dcreer">Créer une partie</button><div class="sub">ou tape le code de ton adversaire</div><input id="dsaisie" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button id="drejoindre" class="main">Rejoindre</button></div><div id="dattente" class="gros"></div><button id="dmoncode"></button></div>
 <div class="sub" id="dmsg"></div></div>
 <div id="class" class="page"><h2>Classement</h2><div class="diff"><button id="o-duel">Duel</button><button id="o-vague">La Dernière Cartouche</button></div><div id="clas" class="card"></div><button id="bpart">📤 Partager mon score</button></div>
 <div id="niveau" class="page"><h2>Difficulté</h2><div class="sub" id="nsub"></div><div class="diff"><button id="d0">Recrue</button><button id="d1">Soldat</button><button id="d2">Vétéran</button></div></div>
-<div id="tutos" class="page"><h2>Tutoriel</h2><div class="sub">Choisis un mode de jeu</div><button id="t1" class="main">JOUER</button><button id="t3" class="main">LA DERNIÈRE CARTOUCHE</button></div>
+<div id="tutos" class="page"><h2>Comment jouer</h2><div class="sub">Choisis un mode de jeu</div><button id="t1" class="main">JOUER</button><button id="t3" class="main">LA DERNIÈRE CARTOUCHE</button></div>
 <div id="recs" class="page"><h2>Records</h2><div class="card" id="rlist"></div></div>
 <div id="homeb" style="display:grid">
 <button id="play" class="main">JOUER</button>
@@ -109,7 +110,7 @@ label{display:block;margin-bottom:12px}input[type=range]{width:100%;accent-color
 <button id="brep" style="display:none"></button>
 
 
-<button id="bduel">⚔️ Duel en ligne</button><button id="bclass">🏆 Classement</button><button id="btuto">📖 Tutoriel</button><button id="bshop">Boutique</button><button id="bopts">Options</button><button id="brecs">Records</button><button id="binst">📲 Installer le jeu</button></div>
+<button id="bduel">⚔️ Duel en ligne</button><button id="bclass">🏆 Classement</button><button id="btuto">Comment jouer</button><button id="bshop">Boutique</button><button id="bopts">Options</button><button id="brecs">Records</button><button id="binst">📲 Installer le jeu</button></div>
 <button id="retour">Retour</button>
 </div></div>
 <div id="pmenu" class="screen"><div><h2>Pause</h2>
@@ -129,8 +130,8 @@ const MINE=30,MAXM=8;
 // son synthétisé, démarré au premier toucher
 let amb,pluie,AC,out,mvol,mute=false,nz,screen='menu';const DIFF=[.7,1,1.35],NOMS=['Recrue','Soldat','Vétéran'];
 let save={xp:0,vite:1,med:0,own:[],skin:'',tank:'',avion:'',mus:'',voix:{},camp:0,d:1,vm:80,vs:80,w:[0,0,0],l:[0,0,0],best:[0,0,0]};
-try{Object.assign(save,JSON.parse(localStorage.getItem('terre')))}catch(e){}
-const keep=()=>{try{localStorage.setItem('terre',JSON.stringify(save))}catch(e){}};const last_={};
+const DEFAUT=JSON.stringify(save);try{Object.assign(save,JSON.parse(localStorage.getItem('terre')))}catch(e){}
+const ecrit=()=>{try{localStorage.setItem('terre',JSON.stringify(save))}catch(e){}};let apresKeep=null;const keep=()=>{if(save.compte)save.sale=1;ecrit();apresKeep&&apresKeep()};const last_={};
 function audio(){if(AC){if(AC.state!=='running')AC.resume().catch(()=>{});return}
 const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();
 out=AC.createGain();out.gain.value=mute?0:save.vs/100*2;const cp=AC.createDynamicsCompressor();out.connect(cp);cp.connect(AC.destination);mvol=AC.createGain();mvol.gain.value=mute?0:save.vm/100;mvol.connect(AC.destination);
@@ -483,7 +484,7 @@ function dogfight(dt){const D=S.dog;
 if(!D){S.dogT-=dt;if(S.dogT<=0){S.dog={t:0,dir:Math.random()<.5?1:-1,y:R(70,230),win:Math.random()<.5?0:1,fall:Math.random()<.5,shot:.6,f:0,l0:1+Math.random()*2,sg:Math.random()<.5?1:-1,ph:Math.random()*6,pente:(Math.random()-.5)*30};sfx('chasseur')}return}
 D.t+=dt;const [lx,ly]=planePos(D,0);
 if(D.fall&&D.t>2.4&&!D.f){D.f=.001;D.fx=lx;D.fy=ly;sfx('touche')}
-if(D.f){D.f+=dt;if(D.f>2.2&&!D.boom){D.boom=1;S.shake=.45;sfx('crash');const [X,Y]=fallPos(D);S.fx.push({t:'boom',x:X,y:Y,r:40,l:1,m:1},{t:'epave',x:X,y:Y,l:7,m:7})}}
+if(D.f){D.f+=dt;if(D.f>2.2&&!D.boom){D.boom=1;S.shake=.45;sfx('crash');const [X,Y]=fallPos(D);S.fx.push({t:'boom',x:X,y:Y,r:40,l:1,m:1,vu:S.duel?1:0},{t:'epave',x:X,y:Y,l:7,m:7})}}
 else{D.shot-=dt;if(D.shot<=0&&D.t>1&&D.t<5){D.shot=.75;D.burst=.45;sfx('rafale')}}
 D.burst=Math.max(0,(D.burst||0)-dt);
 if(D.t>6.6){S.dog=null;S.dogT=R(16,30)}}
@@ -1012,12 +1013,12 @@ async function partager(){const t=monScore(),b=$('bpart'),dit=m=>b.textContent=m
 try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
 try{await navigator.clipboard.writeText(t);dit('✅ Score copié : colle-le dans un message')}catch(e){dit('Partage impossible ici : fais une capture d\'écran')}}
 function show(sc,page){if(sc==='menu'){duelStop();if(page!=='duel')annuleAttente();$('again').style.display=''}$('restart').style.display=$('tomenu').style.display=S.duel?'none':'';screen=sc;if(amb)amb.gain.value=sc==='menu'?0:1;sur=false;$('bab').textContent='🏳️ Abandonner';aim=0;$('vol').style.display='none';$('menu').style.display=sc==='menu'?'flex':'none';$('pmenu').style.display=sc==='pause'?'flex':'none';
-if(sc!=='menu')return;accueil();if(!S.demo)demo();$('end').style.display='none';page=page||'home';
-for(const id of['home','opts','recs','camp','shop','tutos','niveau','duel','class'])$(id).style.display=id===page?'block':'none';
-$('homeb').style.display=page==='home'?'grid':'none';$('retour').style.display=page==='home'?'none':'block';
+if(sc!=='menu')return;accueil();if(!S.demo)demo();$('end').style.display='none';page=page||'home';if(COMPTE&&(!save.compte||attend))page='compte';
+for(const id of['compte','home','opts','recs','camp','shop','tutos','niveau','duel','class'])$(id).style.display=id===page?'block':'none';
+$('homeb').style.display=page==='home'?'grid':'none';$('retour').style.display=page==='home'||page==='compte'?'none':'block';$('bsortir').style.display=save.compte?'block':'none';
 [0,1,2].forEach(i=>$('d'+i).className=i===save.d?'on':'');
 if(page==='camp'){$('clist').innerHTML=CARTES.map((n,i)=>'<button data-n="'+i+'"'+(i>save.camp?' disabled':'')+'>'+(i+1)+'. '+n+(i>save.camp?' (verrouillée)':'')+'</button>').join('')}
-if(page==='shop')boutique();
+if(page==='shop'){$('cadeau').style.display=save.compte?'flex':'none';dis('cdmsg','');boutique()}
 if(page==='recs')$('rlist').innerHTML=NOMS.map((n,i)=>'<p><b>'+n+'</b><br>'+save.w[i]+' victoire(s), '+save.l[i]+' défaite(s)<br>Meilleur temps : '+(save.best[i]?Math.floor(save.best[i]/60)+' min '+save.best[i]%60+' s':'aucun')+'</p>').join('')+'<p><b>La Dernière Cartouche</b><br>'+(save.surv?save.surv.v+' vague(s) tenue(s), '+save.surv.k+' ennemis abattus':'pas encore de record')+'</p>'}
 const lance=(map,camp,tuto,then)=>{if(!tuto&&!save.tuto){then=[map,camp];tuto=true;map=0;camp=false}LV={map,camp,tuto,then,deco:!camp&&!tuto?choixCarte:0};reset();show('play')};
 const finTuto=()=>{save.tuto=1;keep();if(S.then)lance(S.then[0],S.then[1]);else show('menu')};
@@ -1056,13 +1057,17 @@ show(resume?'pause':'menu');requestAnimationFrame(loop)}
 // ---------- en ligne : pseudo, classement, duel ----------
 const FB={key:'AIzaSyA-l6qjUuBFF0jdJ9YWX5QMdlZqFZp4SPY',db:'https://terre-brulee-default-rtdb.europe-west1.firebasedatabase.app',
 auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',jeton:'https://securetoken.googleapis.com/v1/token'};
+// pas de compte dans l'aperçu claude.ai, qui n'a pas accès au serveur
+const COMPTE=!window.claude&&!/claude|anthropic/.test(location.hostname);let attend=false,synchronise=false,minuteur=null;
 let tok=null,uid=null,tokT=0,duel=null,attente=null,onglet2='duel';
 let enCours=null;
 function connecte(){if(tok&&Date.now()-tokT<3000000)return Promise.resolve();return enCours||(enCours=ouvre().finally(()=>{enCours=null}))}
 async function ouvre(){
 if(save.net){const r=await fetch(FB.jeton+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(save.net)});
 if(r.ok){const d=await r.json();tok=d.id_token;uid=d.user_id;save.net=d.refresh_token;tokT=Date.now();keep();return}
-if(r.status!==400)throw new Error('reseau')}
+if(r.status!==400)throw new Error('reseau');
+if(save.compte){delete save.compte;delete save.net;ecrit();if(screen==='menu')show('menu');throw new Error('session')}}
+else if(save.compte)throw new Error('session');
 const r=await fetch(FB.auth+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
 if(!r.ok)throw new Error('anonyme');const d=await r.json();tok=d.idToken;uid=d.localId;save.net=d.refreshToken;tokT=Date.now();keep()}
 const url=p=>FB.db+'/'+p+'.json?auth='+tok;
@@ -1074,12 +1079,12 @@ const maj=fusion=>e=>{const m=JSON.parse(e.data),ch=m.path.split('/').filter(Boo
 const poser=(o,k,v)=>{if(!k.length){if(fusion&&v&&typeof v==='object'){o=Object.assign(o||{},v);return o}return v}o=o&&typeof o==='object'?o:{};o[k[0]]=poser(o[k[0]],k.slice(1),v);return o};
 copie=poser(copie,ch,m.data);cb(copie)};
 es.addEventListener('put',maj(false));es.addEventListener('patch',maj(true));return es}
-const erreur=e=>e.message==='anonyme'?'Connexion refusée : la connexion « Anonyme » doit être activée dans Firebase.':e.message==='refus'?'Refusé par le serveur. Vérifie les règles Firebase.':'Pas de connexion. Le jeu en ligne marche sur la version GitHub, avec Internet.';
+const erreur=e=>e.message==='session'?'Reconnecte-toi à ton compte.':e.message==='anonyme'?'Connexion refusée : la connexion « Anonyme » doit être activée dans Firebase.':e.message==='refus'?'Refusé par le serveur. Vérifie les règles Firebase.':'Pas de connexion. Le jeu en ligne marche sur la version GitHub, avec Internet.';
 const cle=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const dis=(id,t)=>{$(id).textContent=t||''};
 const bloc=(id,on)=>{$(id).style.display=on?'block':'none'};
 function pageDuel(){const p=save.pseudo;bloc('dpseudo',!p);bloc('djeu',!!p);bloc('drecup',false);bloc('dcode',false);dis('dmsg','');dis('dattente','');bloc('dcree',true);
-if(p){dis('dmoi','Ton pseudo : '+p.n);dis('dmoncode','Voir mon code de récupération')}}
+if(p){dis('dmoi','Ton pseudo : '+p.n);dis('dmoncode','Voir mon code de récupération')}bloc('dmoncode',!!(p&&p.code))}
 const nouveauCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o=crypto.getRandomValues(new Uint8Array(10));return [...o].map((v,i)=>(i===4||i===8?'-':'')+A[v%32]).join('')};
 let occupe=false;
 async function garde(f){if(occupe)return;occupe=true;dis('dmsg','Connexion…');try{await f()}catch(e){dis('dmsg',erreur(e))}occupe=false}
@@ -1103,21 +1108,106 @@ if(!r.length)l.textContent='Personne n\'est encore classé. Sois le premier !';
 r.forEach((s,i)=>{const p=document.createElement('p'),a=document.createElement('span'),b=document.createElement('b');a.textContent=['🥇','🥈','🥉'][i]||(i+1)+'.';a.textContent+=' '+s.n;b.textContent=s[o]+(o==='duel'?' victoire'+(s[o]>1?'s':''):' vague'+(s[o]>1?'s':''));p.append(a,b);if(save.pseudo&&s.n===save.pseudo.n)p.className='moi';l.append(p)})}
 catch(e){l.textContent=erreur(e)}}
 // ---------- salon ----------
-function annuleAttente(){if(!attente)return;const a=attente;attente=null;a.es&&a.es.close();if(a.efface)base('DELETE','games/'+a.code).catch(()=>{})}
-const creePartie=()=>garde(async()=>{annuleAttente();await connecte();const L='ABCDEFGHJKLMNPRSTUVWXYZ';let code;
+function annuleAttente(){if(!attente)return;const a=attente;attente=null;clearInterval(a.id);a.es&&a.es.close();
+if(a.cherche){$('dcherche').textContent='Chercher un adversaire';base('DELETE','queue/'+uid).catch(()=>{})}if(a.efface)base('DELETE','games/'+a.code).catch(()=>{})}
+async function nouvellePartie(){await connecte();const L='ABCDEFGHJKLMNPRSTUVWXYZ';let code;
 for(let i=0;i<6;i++){code=Array.from({length:4},()=>L[Math.random()*L.length|0]).join('');const g=await base('GET','games/'+code);if(!g||g.t<Date.now()-3600000)break}
-await base('PUT','games/'+code,{h:uid,t:{'.sv':'timestamp'},hn:save.pseudo.n});
-if(screen!=='menu'||$('duel').style.display==='none'){base('DELETE','games/'+code).catch(()=>{});return}
-dis('dmsg','');bloc('dcree',false);dis('dattente',code);
-const a=attente={code,efface:true};a.es=ecoute('games/'+code+'/in',v=>{if(attente!==a||!v||!v.g)return;attente=null;a.es.close();lanceHote(code,String(v.gn||'Adversaire').slice(0,14))})});
+await base('PUT','games/'+code,{h:uid,t:{'.sv':'timestamp'},hn:save.pseudo.n});return code}
+const surPageDuel=()=>screen==='menu'&&$('duel').style.display!=='none';
+function attendAdversaire(a){a.es=ecoute('games/'+a.code+'/in',v=>{if(attente!==a||!v||!v.g)return;annuleSansEffacer(a);lanceHote(a.code,String(v.gn||'Adversaire').slice(0,14))})}
+function annuleSansEffacer(a){a.efface=false;annuleAttente()}
+const creePartie=()=>garde(async()=>{annuleAttente();const code=await nouvellePartie();
+if(!surPageDuel()){base('DELETE','games/'+code).catch(()=>{});return}
+dis('dmsg','');bloc('dcree',false);dis('dattente',code);attendAdversaire(attente={code,efface:true})});
+// recherche : chacun ouvre une partie et s'inscrit dans la file ; les deux premiers se rejoignent
+async function cherche(){await garde(async()=>{annuleAttente();const code=await nouvellePartie();
+if(!surPageDuel()){base('DELETE','games/'+code).catch(()=>{});return}
+const a=attente={code,efface:true,cherche:true};attendAdversaire(a);
+$('dcherche').textContent='Annuler la recherche';dis('dmsg','Recherche d\'un adversaire…');
+a.id=setInterval(()=>tour(a),3000);await tour(a)})}
+async function tour(a){if(attente!==a||a.pris)return;a.pris=true;
+try{await base('PUT','queue/'+uid,{c:a.code,t:{'.sv':'timestamp'}});const q=(await base('GET','queue'))||{};
+if(attente!==a){if(!attente||!attente.cherche)await base('DELETE','queue/'+uid);return}
+const moi=q[uid]&&q[uid].t;
+for(const[k,v]of Object.entries(q)){if(!(k<uid)||!v||!v.c||Math.abs(moi-v.t)>12000)continue;
+const g=await base('GET','games/'+v.c);if(!g||!g.h||g.in||g.s)continue;
+if(await base('GET','games/'+a.code+'/in')||attente!==a)return;
+try{await base('PUT','games/'+v.c+'/in',{g:uid,gn:save.pseudo.n})}catch(e){continue}
+if(attente!==a)return;annuleAttente();dis('dmsg','Adversaire trouvé…');
+attendHote(v.c,g,()=>{if(surPageDuel())cherche()},8000);return}}
+catch(e){if(attente===a&&e.message==='refus'){annuleAttente();dis('dmsg',erreur(e))}}
+finally{a.pris=false}}
+function attendHote(code,g,echec,delai){const a=attente={code};a.es=ecoute('games/'+code+'/s',v=>{if(typeof v!=='string')return;const s=JSON.parse(v);
+if(attente===a){attente=null;lanceInvite(code,String(g.hn||'Adversaire').slice(0,14),s);duel.es=a.es}
+if(duel&&duel.code===code)recoit(s)});
+setTimeout(()=>{if(attente===a){annuleAttente();echec()}},delai)}
 const rejoint=()=>garde(async()=>{annuleAttente();const code=$('dsaisie').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(code))return dis('dmsg','Le code fait 4 lettres.');
 const g=await base('GET','games/'+code);if(!g||!g.h||g.t<Date.now()-3600000)return dis('dmsg','Aucune partie avec ce code.');if(g.in||g.s)return dis('dmsg','Cette partie est déjà prise.');
 if(g.h===uid)return dis('dmsg','C\'est ta propre partie : l\'autre joueur doit utiliser son téléphone.');
 await base('PUT','games/'+code+'/in',{g:uid,gn:save.pseudo.n});dis('dmsg','En attente de l\'hôte…');
-const a=attente={code};a.es=ecoute('games/'+code+'/s',v=>{if(typeof v!=='string')return;const s=JSON.parse(v);
-if(attente===a){attente=null;lanceInvite(code,String(g.hn||'Adversaire').slice(0,14),s);duel.es=a.es}
-if(duel&&duel.code===code)recoit(s)});
-setTimeout(()=>{if(attente===a){annuleAttente();dis('dmsg','L\'hôte ne répond pas.')}},20000)});
+attendHote(code,g,()=>dis('dmsg','L\'hôte ne répond pas.'),20000)});
+// ---------- compte et progression ----------
+const PRIVE=['net','compte','sale','tsync'];
+const progression=()=>JSON.stringify(save,(k,v)=>PRIVE.includes(k)?undefined:v);
+function adopte(texte,t){const garde_={net:save.net,compte:save.compte},d=JSON.parse(texte);for(const k in save)delete save[k];Object.assign(save,JSON.parse(DEFAUT),d,garde_,{tsync:t});ecrit();habille();volumes();vite()}
+// le serveur a changé depuis notre dernier échange : on le reprend ; sinon on envoie nos changements
+async function synchro(){if(!save.compte)return;await connecte();const c=await base('GET','saves/'+uid);
+if(c&&c.d&&c.t!==save.tsync){if(screen!=='menu')return;adopte(c.d,c.t);synchronise=true;show('menu');return}
+synchronise=true;if(!c||save.sale)await envoieSauve()}
+async function envoieSauve(){const t=Date.now(),d=progression();await base('PUT','saves/'+uid,{d,t});save.tsync=t;if(progression()===d)delete save.sale;ecrit()}
+let file=Promise.resolve();
+const pousse=()=>file=file.then(()=>!save.compte?0:!synchronise?synchro():save.sale?envoieSauve():0).catch(()=>{});
+apresKeep=()=>{if(!save.compte)return;clearTimeout(minuteur);minuteur=setTimeout(pousse,1500)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&save.compte&&save.sale)pousse()});
+window.addEventListener('online',pousse);
+async function identite(route,corps){const r=await fetch(FB.auth.replace(':signUp',':'+route)+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corps)});
+const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error('id:'+(d.error&&d.error.message||''));return d}
+async function connexion(creation){if(occupe)return;const n=$('cnom').value.trim(),mdp=$('cmdp').value,k=cle(n),msg=t=>dis('cmsg',t);
+if(!/^[a-z0-9_-]{3,14}$/.test(k))return msg('Pseudo : 3 à 14 lettres ou chiffres, sans espace.');if(mdp.length<6)return msg('Mot de passe : 6 caractères au moins.');
+occupe=true;msg('Connexion…');const avant={net:save.net,tok,uid,tokT};
+try{const d=await identite(creation?'signUp':'signInWithPassword',{email:k+'@terrebrulee.example.com',password:mdp,returnSecureToken:true});
+tok=d.idToken;uid=d.localId;tokT=Date.now();save.net=d.refreshToken;
+const nom=await base('GET','names/'+k);
+if(nom&&nom.uid!==uid){const a=save.pseudo;let ok=false;if(a&&a.k===k&&a.code)try{await base('PUT','claims/'+k+'/'+uid,a.code);ok=true}catch(e){}
+if(!ok){await identite('delete',{idToken:tok}).catch(()=>{});throw new Error('pris')}}
+const vrai=nom?nom.n:n;await base('PUT','names/'+k,{uid,n:vrai});
+if(!await base('GET','scores/'+k))await base('PUT','scores/'+k,{n:vrai,duel:0,vague:0});
+const c=creation?null:await base('GET','saves/'+uid);
+save.compte={k,n:vrai};
+if(c&&c.d)adopte(c.d,c.t);
+save.pseudo={n:vrai,k};synchronise=true;keep();await envoieSauve();if(save.surv)envoieVague(save.surv.v);
+$('cmdp').value='';msg('');show('menu')}
+catch(e){const m=e.message;if(!save.compte){save.net=avant.net;tok=avant.tok;uid=avant.uid;tokT=avant.tokT}
+msg(m==='pris'||m.includes('EMAIL_EXISTS')?'Ce pseudo est déjà pris.':/INVALID|EMAIL_NOT_FOUND/.test(m)?'Pseudo ou mot de passe incorrect.':m.includes('TOO_MANY')?'Trop d\'essais. Réessaie plus tard.':m.includes('OPERATION_NOT_ALLOWED')||m.includes('PASSWORD_LOGIN_DISABLED')?'Active « Adresse e-mail/Mot de passe » dans Firebase.':m==='refus'?'Refusé par le serveur. Colle les nouvelles règles dans Firebase.':'Pas de connexion. Vérifie Internet.')}
+occupe=false}
+async function deconnexion(){const b=$('bsortir');b.textContent='Enregistrement…';
+try{await file;if(!synchronise)await synchro();if(save.sale)await envoieSauve()}catch(e){b.textContent='Pas de connexion : réessaie plus tard';return}
+clearTimeout(minuteur);apresKeep=null;delete save.compte;localStorage.removeItem('terre');location.reload()}
+$('centrer').onclick=()=>connexion(false);$('ccreer').onclick=()=>connexion(true);
+$('bsortir').onclick=()=>{const b=$('bsortir');if(b.textContent==='Touche encore pour confirmer')deconnexion();else b.textContent='Touche encore pour confirmer'};
+function ouvreCompte(){if(!COMPTE||!save.compte)return;attend=true;show('menu');dis('cmsg','Chargement de ta progression…');
+const fin=()=>{if(!attend)return;attend=false;dis('cmsg','');if(screen==='menu')show('menu')};setTimeout(fin,6000);pousse().then(fin)}
+// ---------- codes cadeaux (créés à la main dans Firebase) ----------
+// valeur d'un code : un nombre de médailles, ou des noms d'articles de la boutique, séparés par +
+const simple=n=>cle(String(n)).replace(/[^a-z0-9]/g,'');
+function lisCadeau(v){let med=0;const objets=[];for(const m of String(v).split('+')){const t=m.trim();if(/^\d{1,6}$/.test(t)){med+=+t;continue}
+// « avion: Tricolore » précise la catégorie quand le même nom existe plusieurs fois
+const[,cat,nom]=/^(?:(uniforme|char|avion|carte)\s*:)?\s*(.*)$/i.exec(t),TOUT={uniforme:SKINS,char:TANKS,avion:AVIONS,carte:CARTES_J};
+let trouve=null;for(const O of cat?[TOUT[cat.toLowerCase()]]:Object.values(TOUT)){const k=Object.keys(O).find(k=>simple(O[k][0])===simple(nom));if(k){trouve=[k,O[k][0]];break}}
+if(!trouve)return null;objets.push(trouve)}return{med,objets}}
+let enCadeau=false;
+async function cadeau(){if(enCadeau||!save.compte)return;const code=$('ccode').value.toUpperCase().replace(/\s/g,''),msg=t=>dis('cdmsg',t);
+if(!/^[A-Z0-9_-]{4,30}$/.test(code))return msg('Code : 4 à 30 lettres ou chiffres.');
+enCadeau=true;msg('Vérification…');
+try{const v=await base('GET','gifts/'+code);if(v===null)msg('Ce code n\'existe pas.');else{const c=lisCadeau(v);
+if(!c)msg('Ce cadeau est mal écrit dans Firebase.');else{const neufs=c.objets.filter(([k])=>!save.own.includes(k));
+if(!c.med&&!neufs.length)msg('Tu as déjà ce cadeau : le code n\'est pas utilisé.');else{
+try{await base('PUT','used/'+code,uid)}catch(e){if(e.message==='refus'){msg('Ce code a déjà été utilisé.');enCadeau=false;return}throw e}
+save.med+=c.med;for(const[k]of neufs)save.own.push(k);keep();$('ccode').value='';boutique();sfx('clic');
+msg('🎁 Reçu : '+[c.med?c.med+' médailles':''].concat(neufs.map(o=>o[1])).filter(Boolean).join(', '))}}}}
+catch(e){msg(e.message==='refus'?'Refusé par le serveur. Colle les nouvelles règles dans Firebase.':erreur(e))}
+enCadeau=false}
+$('cok').onclick=()=>{audio();cadeau()};
 // ---------- partie ----------
 function debut(role,code,nom,deco){LV={map:0,camp:false,tuto:false,deco};reset();S.duel=role;S.gold=S.egold=90;S.art=S.art2=0;S.dogT=99;S.nid=0;
 duel={role,code,nom,vu:Date.now(),envoi:0,k:0,fini:false,ev:[],sons:{},cible:new Map()};show('play')}
@@ -1139,7 +1229,7 @@ const st=S.stats,s={d:S.deco,t:Math.round(S.time),g:[S.gold|0,S.egold|0],c:[S.ca
 st:[st.pertes[0],st.pertes[1],st.chars[0],st.chars[1],st.recrues,S.rec2||0],
 u:S.units.map(u=>[u.nid||(u.nid=++S.nid),u.side,u.i,Math.round(u.x),Math.round(u.y),Math.round((u.a||0)*100),Math.round(u.hp),u.am,u.out?1:0,u.st]),
 m:S.mines.map(m=>[m.x|0,m.y|0,m.side]),n:S.nades.map(g=>[g.x|0,g.y|0,g.tx|0,g.ty|0,+g.t.toFixed(2),g.side]),
-h:S.shells.map(o=>[o.x|0,o.y|0,+o.t.toFixed(2),o.side]),e:d.ev.concat(Object.keys(d.sons).map(k=>['s',k]))};
+h:S.shells.map(o=>[o.x|0,o.y|0,+o.t.toFixed(2),o.side]),av:S.dog||0,e:d.ev.concat(Object.keys(d.sons).map(k=>['s',k]))};
 d.ev=[];d.sons={};const fin=!!s.f;
 base('PUT','games/'+d.code+'/s',JSON.stringify(s)).then(()=>{d.vol=false;if(fin)d.fini=true},()=>{d.vol=false})}
 // l'invité reçoit l'état et le retourne : son camp est toujours en bas
@@ -1153,6 +1243,7 @@ for(const u of S.units)if(!vus.has(u.nid)){S.morts.push(u.side);d.cible.delete(u
 S.mines=(s.m||[]).map(([x,y,side])=>({x,y:Y(y),side:c(side),arm:0}));
 S.nades=(s.n||[]).map(([x,y,tx,ty,t,side])=>({x,y:Y(y),tx,ty:Y(ty),t,side:c(side)}));
 S.shells=(s.h||[]).map(([x,y,t,side])=>({x,y:Y(y),t,side:c(side)}));
+if(s.av){const D=Object.assign({},s.av,{win:1-s.av.win});if(D.boom&&S.dog&&!S.dog.boom){const[X,Y]=fallPos(D);S.shake=.45;S.fx.push({t:'boom',x:X,y:Y,r:40,l:1,m:1},{t:'epave',x:X,y:Y,l:7,m:7})}S.dog=D}else S.dog=null;
 for(const e of s.e||[]){if(e[0]==='t')S.fx.push({t:'tir',x:e[1],y:Y(e[2]),x2:e[3],y2:Y(e[4]),l:.09,m:.09});
 if(e[0]==='b'){S.fx.push({t:'boom',x:e[1],y:Y(e[2]),r:e[3],l:.5,m:.5});if(e[3]===30){S.shake=.3;S.scorch.push([e[1],Y(e[2])]);if(S.scorch.length>60)S.scorch.shift()}}
 if(e[0]==='g')S.fx.push({t:'sang',x:e[1],y:Y(e[2]),l:25,m:25});
@@ -1160,7 +1251,7 @@ if(e[0]==='s'){sfx(e[1]);if(e[1]==='tonnerre')S.flash=.7}}
 if(s.f)finDuel(s.f===2?1:2)}
 function duelAnim(dt){S.shake=Math.max(0,S.shake-dt);S.flash=Math.max(0,(S.flash||0)-dt);const k=Math.min(1,dt*9);
 for(const u of S.units){const t=duel.cible.get(u.nid);if(t){u.x+=(t[0]-u.x)*k;u.y+=(t[1]-u.y)*k}}
-for(const g of S.nades)g.t+=dt;for(const o of S.shells)o.t-=dt;S.shells=S.shells.filter(o=>o.t>0);S.nades=S.nades.filter(g=>g.t<.65);for(const f of S.fx)f.l-=dt;S.fx=S.fx.filter(f=>f.l>0)}
+const D=S.dog;if(D){D.t+=dt;if(D.f)D.f+=dt;D.burst=Math.max(0,(D.burst||0)-dt)}for(const g of S.nades)g.t+=dt;for(const o of S.shells)o.t-=dt;S.shells=S.shells.filter(o=>o.t>0);S.nades=S.nades.filter(g=>g.t<.65);for(const f of S.fx)f.l-=dt;S.fx=S.fx.filter(f=>f.l>0)}
 // à chaque image : envois, signe de vie et coupures
 function duelImage(dt){const d=duel;if(!d)return;const n=Date.now(),absent=d.img&&n-d.img>20000;d.img=n;
 if(absent&&!S.over){if(d.role==='g')base('PUT','games/'+d.code+'/in/q',1).catch(()=>{});finDuel(2,'Tu as quitté la partie trop longtemps.')}
@@ -1182,8 +1273,8 @@ $('bclass').onclick=()=>{show('menu','class');classement(onglet2)};
 $('o-duel').onclick=()=>classement('duel');$('o-vague').onclick=()=>classement('vague');
 $('pok').onclick=creePseudo;$('deja').onclick=()=>{bloc('dpseudo',false);bloc('drecup',true);dis('dmsg','')};
 $('rok').onclick=recupere;$('note').onclick=pageDuel;$('dmoncode').onclick=()=>dis('dmoncode','Code : '+save.pseudo.code);
-$('dcreer').onclick=creePartie;$('drejoindre').onclick=rejoint;
+$('dcreer').onclick=creePartie;$('dcherche').onclick=()=>{if(attente&&attente.cherche){annuleAttente();dis('dmsg','')}else cherche()};$('drejoindre').onclick=rejoint;
 habille();
 window.claude?.hot?.snapshot(()=>S.demo||S.duel?{}:JSON.parse(JSON.stringify(S,(k,v)=>k==='hunt'||k==='by'?undefined:v)));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);ouvreCompte();
 </script></body></html>
