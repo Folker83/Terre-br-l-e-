@@ -1483,7 +1483,7 @@ const n=o.querySelectorAll('b');n[0].textContent=d.nom;n[1].textContent=moi.n||'
 // messages non lus sur le bouton Chat
 async function nonLus(){if(!COMPTE||!save.compte||attend||document.hidden||screen!=='menu'||$('home').style.display==='none')return;
 try{await connecte();const r=await fetch(url('chat')+'&orderBy=%22%24key%22&limitToLast=20');if(!r.ok)return;const l=(await r.json())||{},ids=Object.keys(l).sort();
-if(!save.chatLu){save.chatLu=ids[ids.length-1]||'0';keep()}pastille(ids.filter(i=>i>save.chatLu&&l[i]&&l[i].u!==uid).length)}catch(e){}}
+if(!save.chatLu){save.chatLu=ids[ids.length-1]||'0';keep()}purge(l);pastille(ids.filter(i=>i>save.chatLu&&l[i]&&!perime(l[i])&&l[i].u!==uid).length)}catch(e){}}
 function pastille(n){let p=$('bchat').querySelector('.pastille');if(!p){p=document.createElement('span');p.className='pastille';$('bchat').append(p)}p.textContent=n>19?'19+':n;p.style.display=n?'block':'none'}
 setInterval(nonLus,20000);document.addEventListener('visibilitychange',nonLus);
 // ---------- salon ----------
@@ -1576,9 +1576,13 @@ const n=Math.max(1,Object.values(tous).filter(x=>x&&moi.t-x.t<150000).length);di
 setInterval(presence,60000);document.addEventListener('visibilitychange',presence);
 // ---------- chat global ----------
 var chatES=null,chatN=0,chatVu=0,chatOfs=0,chatL=null;
+// un message dure 15 minutes : passé ce délai il n'est plus affiché, et le premier joueur qui le voit l'efface
+const DUREE_MSG=900000,perime=x=>Date.now()+chatOfs-(+x.t||0)>=DUREE_MSG,effaces=new Set();
+function purge(l){for(const k in l||{})if(l[k]&&perime(l[k])&&!effaces.has(k)){effaces.add(k);base('DELETE','chat/'+k).catch(()=>{})}}
+setInterval(()=>{if(chatES&&chatL&&Object.values(chatL).some(x=>x&&perime(x)))chatAffiche(chatL)},15000);
 function chatStop(){chatN++;if(chatES){chatES.close();chatES=null}}
 function chatAffiche(l){const b=$('cliste'),bas=b.scrollHeight-b.scrollTop-b.clientHeight<60||!b.querySelector('.msg');b.textContent='';
-const ids=Object.keys(l||{}).filter(k=>l[k]&&typeof l[k].m==='string').sort().slice(-50);
+purge(l);const ids=Object.keys(l||{}).filter(k=>l[k]&&typeof l[k].m==='string'&&!perime(l[k])).sort().slice(-50);
 if(!ids.length){b.textContent='Aucun message pour le moment. Lance la discussion !';return}
 chatL=l;const dern=ids[ids.length-1];if(dern!==save.chatLu){save.chatLu=dern;keep()}pastille(0);
 if(ids.some(i=>l[i].k&&!SC[l[i].k]))scoresTous().then(t=>{if(chatL===l&&ids.some(i=>t[l[i].k]))chatAffiche(l)});
