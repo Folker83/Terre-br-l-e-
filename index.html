@@ -1746,7 +1746,11 @@ const btn=(txt,fn,cl)=>{const b=el('button',txt,cl);b.type='button';b.onclick=as
 function creaDit(t){const m=$('crmsg');if(m)m.textContent=t}
 // bouton qui demande un second toucher
 const sur2=(txt,fn)=>btn(txt,async b=>{if(b.dataset.ok){delete b.dataset.ok;b.textContent=txt;return fn()}b.dataset.ok=1;b.textContent='Touche encore pour confirmer'},'danger');
-let creaOnglet='j',creaN=0;
+let creaOnglet='j',creaN=0,creaTri=0;
+// temps total passé dans le jeu (secondes), menus compris, tant qu'il est affiché
+setInterval(()=>{if(document.hidden)return;save.tj=(save.tj||0)+1;if(save.tj%60===0)keep()},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&save.tj)keep()});
+const duree=t=>{t=Math.round((t||0)/60);return t<60?t+' min':Math.floor(t/60)+' h '+String(t%60).padStart(2,'0')};
 function objetsOffrables(){const l=[];for(const[titre,o]of[['Uniforme',SKINS],['Char',TANKS],['Avion',AVIONS],['Carte',CARTES_J]])for(const k in o)if(o[k][1]||CADEAUX.includes(k))l.push([k,titre+' : '+o[k][0]]);
 for(const c in AV)AV[c][1].forEach((a,i)=>{if(a[1])l.push(['av:'+c+i,'Avatar : '+a[0]])});l.push(['amicrea','Titre : Ami du créateur']);return l}
 function formCadeau(zone,cibles,libelle){const tk=el('input'),xp=el('input'),ob=el('select'),msg=el('input');
@@ -1758,14 +1762,17 @@ tk.value=xp.value=msg.value='';ob.value='';creaDit('Envoyé à '+l.length+' joue
 async function joueurs(){const[noms,pres]=await Promise.all([lis('names'),lis('presence')]);scT=0;const sc=await scoresTous(),ici=Date.now()+chatOfs;
 return Object.entries(noms).filter(([k,v])=>v&&v.uid&&v.uid!==CREA).map(([k,v])=>{const t=(pres[v.uid]||{}).t||0;return{k,u:v.uid,n:String(v.n).slice(0,14),s:sc[k]||{},vu:t,ligne:t&&ici-t<150000}}).sort((a,b)=>b.ligne-a.ligne||b.vu-a.vu||a.n.localeCompare(b.n))}
 const depuis=t=>{if(!t)return'hors ligne';const m=Math.max(1,Math.round((Date.now()+chatOfs-t)/60000));return m<60?'vu il y a '+m+' min':m<1440?'vu il y a '+Math.round(m/60)+' h':'vu il y a '+Math.round(m/1440)+' j'};
-async function creaListe(z,n){const l=await joueurs();if(n!==creaN)return;const en=l.filter(j=>j.ligne).length;z.textContent='';
-z.append(el('p','🟢 '+en+' en ligne · '+l.length+' joueur'+(l.length>1?'s':''),'crtot'));if(!l.length)z.append(el('p','Aucun autre joueur pour le moment.'));
-for(const j of l){const d=el('div',null,'crj'),i=el('span');i.innerHTML=avJoueur(false,j.s.a,38);const t=el('div');t.append(el('b',(j.ligne?'🟢 ':'⚪ ')+j.n),el('small',j.ligne?'en ligne':depuis(j.vu)));d.append(i,t,el('i','›'));d.onclick=()=>creaJoueur(j);z.append(d)}}
+async function creaListe(z,n){const l=await joueurs();if(n!==creaN)return;const en=l.filter(j=>j.ligne).length;
+await Promise.all(l.map(async j=>{j.tj=0;j.nb=0;try{const d=JSON.parse((await base('GET','saves/'+j.u)).d);j.tj=+d.tj||0;j.nb=[...(d.w||[]),...(d.l||[])].reduce((a,b)=>a+b,0)}catch(e){}}));if(n!==creaN)return;
+if(creaTri)l.sort((a,b)=>creaTri===1?b.tj-a.tj||b.nb-a.nb:b.nb-a.nb||b.tj-a.tj);z.textContent='';
+z.append(btn('↕️ Tri : '+['en ligne d’abord','temps de jeu','batailles jouées'][creaTri],()=>{creaTri=(creaTri+1)%3;return creaPage('j')},'gris'));
+z.append(el('small','Temps : total dans le jeu, menus compris, depuis la mise à jour. Batailles : hors duels et Dernière Cartouche.'),el('p','🟢 '+en+' en ligne · '+l.length+' joueur'+(l.length>1?'s':''),'crtot'));if(!l.length)z.append(el('p','Aucun autre joueur pour le moment.'));
+for(const j of l){const d=el('div',null,'crj'),i=el('span');i.innerHTML=avJoueur(false,j.s.a,38);const t=el('div');t.append(el('b',(creaTri?(l.indexOf(j)+1)+'. ':'')+(j.ligne?'🟢 ':'⚪ ')+j.n),el('small',j.ligne?'en ligne':depuis(j.vu)),el('small','⏱ '+duree(j.tj)+' · '+j.nb+' bataille'+(j.nb>1?'s':'')));d.append(i,t,el('i','›'));d.onclick=()=>creaJoueur(j);z.append(d)}}
 async function creaJoueur(j){const n=++creaN,z=$('crz');creaDit('');z.textContent='Chargement…';
 try{const[c,sa]=await Promise.all([base('GET','saves/'+j.u),base('GET','sanctions/'+j.u)]);if(n!==creaN)return;let d={};try{d=JSON.parse(c.d)}catch(e){}const s=sa||{};z.textContent='';
 z.append(btn('‹ Tous les joueurs',()=>creaPage('j'),'gris'),el('h3',(j.ligne?'🟢 ':'⚪ ')+j.n));
 const st=el('div',null,'crst'),som=t=>(t||[]).reduce((a,b)=>a+b,0);
-for(const[a,b]of[['Dernière visite',j.ligne?'maintenant':depuis(j.vu)],['Niveau',niveau(d.xp||0).n],['Tickets',d.med||0],['Victoires / défaites',som(d.w)+' / '+som(d.l)],['Duels gagnés',+j.s.duel||0],['Meilleure vague',+j.s.vague||'aucune'],['Objets',(d.own||[]).length],['État',s.banni?'banni':s.muet?'muet':'normal']]){const p=el('p');p.append(el('span',a),el('b',String(b)));st.append(p)}z.append(st);
+for(const[a,b]of[['Dernière visite',j.ligne?'maintenant':depuis(j.vu)],['Temps de jeu',duree(d.tj)],['Batailles jouées',som(d.w)+som(d.l)],['Niveau',niveau(d.xp||0).n],['Tickets',d.med||0],['Victoires / défaites',som(d.w)+' / '+som(d.l)],['Duels gagnés',+j.s.duel||0],['Meilleure vague',+j.s.vague||'aucune'],['Objets',(d.own||[]).length],['État',s.banni?'banni':s.muet?'muet':'normal']]){const p=el('p');p.append(el('span',a),el('b',String(b)));st.append(p)}z.append(st);
 z.append(btn('🤺 Défier en duel',()=>defier(j)));
 formCadeau(z,async()=>[j.u],'à '+j.n);z.append(el('small','Pour corriger une erreur, des tickets négatifs en retirent.'));
 const pun=async v=>{await base('PUT','sanctions/'+j.u,v);creaJoueur(j)};
