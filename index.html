@@ -1781,6 +1781,16 @@ const l=await lis('chat');if(n!==creaN)return;const ids=Object.keys(l).sort().re
 for(const i of ids){const m=l[i],d=el('div',null,'crm');d.append(el('b',String(m.n)),el('p',String(m.m)),btn('🗑️ Effacer',async()=>{await base('DELETE','chat/'+i);d.remove()},'gris'));
 if(m.u!==CREA)d.append(btn('🔇 Muet',async b=>{const s=(await base('GET','sanctions/'+m.u))||{};await base('PUT','sanctions/'+m.u,{muet:true,banni:!!s.banni});creaDit(String(m.n)+' est muet.')},'gris'));z.append(d)}}
 catch(e){if(n===creaN)z.textContent=e.message==='refus'?'Refusé : publie d’abord les nouvelles règles Firebase.':erreur(e)}}
+// remise à zéro du compte du Créateur : XP, tickets, achats (les cadeaux restent) et duels gagnés
+const acheteAvec=k=>{if(k.startsWith('av:')){const a=AV[k[3]]&&AV[k[3]][1][+k.slice(4)];return!!a&&a[1]>0}const o=SKINS[k]||TANKS[k]||AVIONS[k]||CARTES_J[k];return!!o&&o[1]>0&&!CADEAUX.includes(k)};
+async function remiseAZero(){if(enLigne()){await connecte();const k=save.pseudo.k,s=await base('GET','scores/'+k);if(s){s.duel=0;await base('PUT','scores/'+k,s);scT=0}}
+save.xp=0;save.med=0;save.own=save.own.filter(k=>!acheteAvec(k));const d=JSON.parse(DEFAUT);
+for(const c of['skin','tank','avion'])if(save[c]&&!save.own.includes(save[c]))save[c]=d[c]||'';
+const av=avLit(avIdent());for(const c of AVK){const a=AV[c][1][av[c]];if(a&&a[1]&&!save.own.includes('av:'+c+av[c]))av[c]=c==='c'?1:0}save.av=avCode(av);
+save.raz1=1;keep();habille();accueil();await envoieSauve()}
+// demandé par le Créateur : remise à zéro faite toute seule, une seule fois, sur son compte
+let razEnCours=false;
+setInterval(async()=>{if(razEnCours||save.raz1||!estCrea()||!enLigne()||!synchronise||screen!=='menu')return;razEnCours=true;try{await remiseAZero()}catch(e){}razEnCours=false},2000);
 function ouvreCrea(){if(!estCrea()&&!window.claude)return;let o=$('crea');if(!o){o=el('div');o.id='crea';document.body.append(o)}
 o.textContent='';const h=el('div',null,'crh');h.append(btn('‹',()=>{o.style.display='none';creaN++;if(screen==='menu'&&$('profil').style.display==='block')pageProfil()},'gris'),el('h2','♛ CRÉATEUR'));
 const g=btn('⚡ Mode Dieu : '+(save.dieu!==0?'ON':'OFF'),b=>{save.dieu=save.dieu===0?1:0;keep();accueil();b.textContent='⚡ Mode Dieu : '+(save.dieu!==0?'ON':'OFF')});g.id='bdieu';
