@@ -1590,13 +1590,14 @@ return b}
 async function classement(o){onglet2=o;for(const k of['duel','vague'])$('o-'+k).className=k===o?'on':'';const l=$('clas');l.className='';l.textContent='Chargement…';
 try{const tout=(await base('GET','scores'))||{};if(onglet2!==o)return;l.textContent='';for(const[k,titre,prix]of PER)l.append(podium(tout,k,titre,prix,o))}
 catch(e){l.textContent=erreur(e)}}
-// records de Zal et Sgloog06 replacés une fois dans la semaine et le mois en cours (compte créateur)
+// records de Zal et Sgloog06 dans la semaine et le mois en cours : le compte créateur les remet dès qu'ils manquent
 let restEnCours=false,restApres=0;
-setInterval(async()=>{if(restEnCours||save.rest1||Date.now()<restApres||!estCrea()||!enLigne()||!synchronise||screen!=='menu'||$('pli'))return;
-const ids={sem:'2026-12-28',moi:'2027-01'},dus=PER.filter(([k])=>idPer(k)===ids[k]);if(!dus.length){save.rest1=1;keep();return}restEnCours=true;
+setInterval(async()=>{if(restEnCours||Date.now()<restApres||!estCrea()||!enLigne()||!synchronise||screen!=='menu'||$('pli'))return;
+const ids={sem:'2026-12-28',moi:'2027-01'},dus=PER.filter(([k])=>idPer(k)===ids[k]);if(!dus.length)return;restEnCours=true;restApres=Date.now()+60000;
 try{const faits=[];for(const[cle,pts]of[['zal',52],['sgloog06',39]]){const v=await base('GET','scores/'+cle);if(!v){faits.push(cle+' : introuvable dans le classement');continue}
-roule(v);v.vague=Math.max(v.vague||0,pts);for(const[k]of dus)if(pts>v[k].v){v[k].v=pts;v[k].vt=Date.now()}await base('PUT','scores/'+cle,v);faits.push(v.n+' : '+pts+' vagues')}
-save.rest1=1;keep();pli('🏆 Classement semaine et mois',faits)}
+roule(v);let manque=!(v.vague>=pts);v.vague=Math.max(v.vague||0,pts);for(const[k]of dus)if(!(v[k].v>=pts)){v[k].v=pts;v[k].vt=Date.now();manque=true}
+if(manque){await base('PUT','scores/'+cle,v);faits.push(v.n+' : '+pts+' vagues')}}
+if(faits.length&&!save.rest2){save.rest2=1;keep();pli('🏆 Classement semaine et mois',faits)}}
 catch(e){restApres=Date.now()+120000;if(e.message==='refus')pli('🏆 Classement',['Ajout refusé : publie d’abord les nouvelles règles Firebase.'])}restEnCours=false},5000);
 // fin de saison : le 1er reçoit ses tickets à l'ouverture du jeu
 let saisonEnCours=false;
